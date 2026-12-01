@@ -72,112 +72,171 @@ async function createDocument(
       {
         stack: [
           {
-            image: "v2/images/Portada-2.png",
-            width: 620,
-            height: 450,
+            image: "v2/images/portada-physician.png",
+            width: 630,
+            height: 850,
             alignment: "center",
-          },
-          "\n\n",
-          {
-            table: {
-              widths: [150, "*"],
-              body: [
-                [
-                  { border: [false, false, false, false], text: "" },
-                  {
-                    border: [false, false, false, false],
-                    text: anio + " PRICE LIST",
-                    fillColor: "#001A72",
-                    style: "coverHeader",
-                    alignment: "right",
-                  },
-                ],
-              ],
-            },
+            absolutePosition: { x: 0, y: 0 },
           },
           {
             text: "Physician / Hospital",
             style: "coverSubHeader",
-            alignment: "right",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 150 }
           },
-          "\n\n",
-          { text: region, style: "coverTitle", alignment: "right" },
-          "\n\n",
-          { text: from, style: "coverSubTitle", alignment: "right" },
-          "\n\n",
+          {
+            text: anio + " Price List",
+            style: "coverSubHeader2",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 180 }
+          },
+          {
+            canvas: [
+              {
+                type: "line",
+                x1: 0,
+                y1: 0,
+                x2: 200,
+                y2: 0,
+                lineWidth: 1,
+                lineColor: "#1f9bc3"
+              }
+            ],
+            absolutePosition: { x: 30, y: 230 }
+          },
+          {
+            text: region,
+            style: "coverSubHeader3",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 250 }
+          },
+          {
+            text: from,
+            style: "coverSubHeader3",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 270 }
+          },
           {
             text: "Effective " + effectiveDate,
             style: "coverSubTitle",
-            alignment: "right",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 750 }
           },
           {
-            text: "Baxter is not bound by errors (including omissions)",
+            text: "Baxter is not bound by errors (including omissions) \n The prices set forth herein are suggested only \nPrices subject to change without notice \n" ,
             style: "coverSubTitle2",
-            alignment: "right",
-          },
-          {
-            text: "The prices set forth herein are suggested only",
-            style: "coverSubTitle2",
-            alignment: "right",
-          },
-          {
-            text: "Prices subject to change without notice",
-            style: "coverSubTitle2",
-            alignment: "right",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 760 }
           },
           {
             text: "All Prices in US Dollars",
             style: "coverSubTitle3",
-            alignment: "right",
+            alignment: "left",
+            absolutePosition: { x: 30, y: 800 }
           },
         ],
       },
-      { text: "", pageBreak: "after" }, // Página siguiente
+      { text: "", pageBreak: "after" }
     ];
 
+    function createRoundedHeader(text) {
+      const width = 535;
+      const fontSize = 17;
+      const paddingX = 10;
+      const paddingY = 3;
+      const lineHeight = 20;
+      const radius = 8;
+
+      // Ajustar las líneas según el ancho disponible
+      const maxChars = 75;
+      const words = String(text).split(" ");
+      const lines = [];
+      let currentLine = "";
+
+      words.forEach(word => {
+        const test = currentLine ? currentLine + " " + word : word;
+
+        if (test.length > maxChars) {
+          lines.push(currentLine);
+          currentLine = word;
+        } else {
+          currentLine = test;
+        }
+      });
+
+      if (currentLine) lines.push(currentLine);
+
+      const height = lines.length * lineHeight + paddingY * 2;
+
+      const textSvg = lines.map((line, index) => `
+        <text
+          x="${paddingX}"
+          y="${paddingY + fontSize + index * lineHeight}"
+          font-family="Roboto"
+          font-size="${fontSize}"
+          font-weight="bold"
+          fill="#FFFFFF"
+        >${escapeXml(line)}</text>
+      `).join("");
+
+      return {
+        svg: `
+          <svg xmlns="http://www.w3.org/2000/svg"
+              width="${width}" height="${height}"
+              viewBox="0 0 ${width} ${height}">
+            <path
+              d="M 8 0 H ${width} V ${height - 8}
+                Q ${width} ${height} ${width - 8} ${height}
+                H 0 V 8 Q 0 0 8 0 Z"
+              fill="#001A72"
+            />
+            ${textSvg}
+          </svg>
+        `,
+        width,
+        height
+      };
+    }
+
+    function escapeXml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
     var index2 = [];
+    index2.push({
+        stack: [
+          {
+            image: "v2/images/indice-physician.png",
+            width: 625,
+            height: 95,
+            alignment: "center",
+            absolutePosition: { x: 0, y: 0 },
+          }
+        ],
+      })
+    index2.push("\n");
+    index2.push("\n");
+    index2.push("\n");
+    index2.push("\n");
+    index2.push("\n");
+    index2.push("\n");
     index2.push("\n");
     index2.push({
-      table: {
-        widths: [178, "*"],
-        body: [
-          [
-            {
-              border: [false, false, false, false],
-              text: "TABLE OF CONTENTS",
-              fillColor: "#154898",
-              style: "headerIndex",
-              alignment: "left",
-            },
-            { border: [false, false, false, false], text: "" },
-          ],
-        ],
-      },
-    }),
-      index2.push({
-        columns: [
-          [{ text: "" }],
-          [{ text: "Page", style: "indexPage", alignment: "right" }],
-        ],
-      });
+      columns: [
+        [{ text: "" }],
+        [{ text: "Page", style: "indexPage", alignment: "right" }],
+      ],
+    });
 
     for (var i = 0; i < discounts.length; i++) {
       if (discounts[i].Product_Category === "EENT") {
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "EENT",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("EENT");
+        index2.push(header);
 
         const dataLayout = data.filter((objeto) => objeto.Category === "EENT");
         const gruposUnicosOrdenados = [
@@ -204,21 +263,8 @@ async function createDocument(
       if (discounts[i].Product_Category === "Vision Care") {
         index2.push("\n");
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Vision Care",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Vision Care");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Vision Care"
@@ -247,21 +293,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Endoscopy") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Endoscopy",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Endoscopy");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Endoscopy"
@@ -290,21 +323,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Lighting") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Lighting",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Lighting");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Lighting"
@@ -333,21 +353,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Cardiology") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Cardiology",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Cardiology");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Cardiology"
@@ -376,21 +383,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Respiratory") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Respiratory",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Respiratory");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Respiratory"
@@ -419,21 +413,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Womens Health") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Women's Health",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Women's Health");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Womens Health"
@@ -462,21 +443,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Core Blood Pressure") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Core Blood Pressure",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Core Blood Pressure");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Core Blood Pressure"
@@ -505,21 +473,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Stethoscopes") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Stethoscopes",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Stethoscopes");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Stethoscopes"
@@ -548,21 +503,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Thermometry") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Thermometry",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Thermometry");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Thermometry"
@@ -591,21 +533,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Flexiport") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Flexiport",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Flexiport");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Flexiport"
@@ -634,21 +563,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "ProBP 3400") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "ProBP 3400",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("ProBP 3400");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Connex ProBP 3400"
@@ -677,21 +593,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "ProBP 2000") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "ProBP 2000",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("ProBP 2000");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "ProBP 2000"
@@ -720,21 +623,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Home Health") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Home Health",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Home Health");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Home Health"
@@ -763,21 +653,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "CSM") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "CSM",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("CSM");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Connex Spot Monitor"
@@ -806,22 +683,9 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "CVSM") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "CVSM",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
-
+        const header = createRoundedHeader("CVSM");
+        index2.push(header);
+        
         const dataLayout = data.filter((objeto) => objeto.Category === "CVSM");
         const gruposUnicosOrdenados = [
           ...new Set(dataLayout.map((item) => item.Group)),
@@ -847,21 +711,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "CIWS") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "CIWS",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("CIWS");
+        index2.push(header);
 
         const dataLayout = data.filter((objeto) => objeto.Category === "CIWS");
         const gruposUnicosOrdenados = [
@@ -888,21 +739,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "CP50 ECG") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "CP50 ECG",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("CP50 ECG");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "CP50 ECG"
@@ -931,21 +769,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "CP150 ECG") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "CP150 ECG",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("CP150 ECG");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "CP150 ECG"
@@ -974,21 +799,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "PC-Based ECG") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "PC-Based ECG",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("PC-Based ECG");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "PC-Based ECG"
@@ -1017,21 +829,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Spirometry") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Spirometry",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Spirometry");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Spirometry"
@@ -1060,21 +859,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Veterinary") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Veterinary",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Veterinary");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Veterinary"
@@ -1103,21 +889,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "ABPM Systems") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "ABPM Systems",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("ABPM Systems");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "ABPM Systems"
@@ -1146,21 +919,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Holter ECG Systems") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Holter ECG Systems",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Holter ECG Systems");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Holter ECG Systems"
@@ -1189,21 +949,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "SPOT 4400") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "SPOT 4400",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("SPOT 4400");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "SPOT 4400"
@@ -1232,21 +979,8 @@ async function createDocument(
 
       if (discounts[i].Product_Category === "Cardiology Welch Allyn") {
         index2.push("\n");
-        index2.push({
-          table: {
-            widths: [530],
-            body: [
-              [
-                {
-                  border: [false, false, false, false],
-                  text: "Cardiology Welch Allyn",
-                  fillColor: "#001A72",
-                  style: "headerTitles",
-                },
-              ],
-            ],
-          },
-        });
+        const header = createRoundedHeader("Cardiology Welch Allyn");
+        index2.push(header);
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Cardiology Welch Allyn"
@@ -1487,9 +1221,19 @@ async function createDocument(
           background: "#001A72",
         },
         coverSubHeader: {
-          fontSize: 30,
+          fontSize: 20,
+          bold: false,
+          color: "#ffffff",
+        },
+        coverSubHeader2: {
+          fontSize: 40,
           bold: true,
-          color: "#001A72",
+          color: "#ffffff",
+        },
+        coverSubHeader3: {
+          fontSize: 15,
+          bold: false,
+          color: "#1f9bc3",
         },
         coverTitle: {
           fontSize: 35,
@@ -1509,7 +1253,7 @@ async function createDocument(
         coverSubTitle3: {
           fontSize: 10,
           bold: true,
-          color: "#154898",
+          color: "#001A72",
         },
         headerIndex: {
           fontSize: 20,
@@ -1549,16 +1293,16 @@ async function createDocument(
         header3: {
           fontSize: 16,
           bold: true,
-          color: "#001A72",
+          color: "#ffffff",
         },
         headerRed: {
           fontSize: 15,
           bold: true,
-          color: "#FF0000",
+          color: "#001A72",
         },
         header4: {
           fontSize: 15,
-          bold: false,
+          bold: true,
           color: "#154898",
         },
         index: {

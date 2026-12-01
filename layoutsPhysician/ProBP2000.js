@@ -39,9 +39,30 @@ async function getProBP2000(data, pdfLanguage, modality)
         });
 
         layout.push("\n");
-        layout.push({ text: "ProBP 2000", style: 'header3', alignment: "left" });
+        layout.push({
+            columns: [
+                {
+                    width: 130,
+                    text: "ProBP 2000",
+                    style: "header3",
+                    alignment: "center",
+                    headerSegment: "left",
+                    headerHeight: 23
+                },
+                {
+                    width: 200,
+                    text: gruposUnicosOrdenados[g],
+                    style: "headerRed",
+                    alignment: "center",
+                    tocItem: gruposUnicosOrdenados[g].replace(/\s/g, ''),
+                    headerSegment: "right",
+                    headerHeight: 23
+                }
+            ],
+            columnGap: 0,
+            margin: [0, 0, 0, 6]
+        });
         layout.push("\n");
-        layout.push({ text: gruposUnicosOrdenados[g], style: 'headerRed', alignment: "right", tocItem: gruposUnicosOrdenados[g].replace(/\s/g, '')});
 
         for(var f=0; f<familiasUnicasOrdenadas.length; f++)
         {
@@ -53,17 +74,17 @@ async function getProBP2000(data, pdfLanguage, modality)
 
                 f !== 0 && data1.push("\n");
 
-                data1.push({ text: familiasUnicasOrdenadas[f], style: 'header4', alignment: "left" });
+                data1.push({text: "  " + familiasUnicasOrdenadas[f], style: 'header4', alignment: "left", color: "#154898", headerSegment: "gray"});
                 data1.push("\n");
 
                 var options =[]
                 var pSItems = 0;
                 options[pSItems] = [
-                    ...(modality !== 'Master' ? [{text: 'Discount', style: 'textotablacolor', fillColor: '#154898',  alignment: 'center'}] : []),
-                    {text: 'Material', style: 'textotablacolor', fillColor: '#154898',  alignment: 'center'},
-                    {text: 'Description', style: 'textotablacolor', fillColor: '#154898',  alignment: 'center'},
-                    {text: 'Suggested Retail Price', style: 'textotablacolor', fillColor: '#154898', alignment: 'center'},
-                    {text: 'Comment', style: 'textotablacolor', fillColor: '#154898', alignment: 'center'}, 
+                    ...(modality !== 'Master' ? [{text: 'Discount', style: 'textotablacolor', fillColor: '#154898',  alignment: 'center', linearGradient: ["#154999", "#054598"],}] : []),
+                    {text: 'Material', style: 'textotablacolor', fillColor: '#154898',  alignment: 'center', linearGradient: ["#054598", "#0a54a2"],},
+                    {text: 'Description', style: 'textotablacolor', fillColor: '#154898',  alignment: 'center', linearGradient: ["#0a54a2", "#0a77bb"],},
+                    {text: 'Suggested Retail Price', style: 'textotablacolor', fillColor: '#154898', alignment: 'center', linearGradient: ["#0a77bb", "#0083c8"],},
+                    {text: 'Comment', style: 'textotablacolor', fillColor: '#154898', alignment: 'center', linearGradient: ["#0083c8", "#0296d4"],}, 
                 ]
                 pSItems++
 
