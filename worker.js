@@ -43,7 +43,7 @@ async function createPdfPhysician() {
 
           const nombreArchivo = params.modality;
           const region = "Latin America";
-          const para = "A.T. Medicas S.A.";
+          const para = "";
           var effectiveDate = formatearFecha(params.effectiveDate);
           const anio = obtenerAnio(params.effectiveDate);
 
