@@ -908,19 +908,19 @@ async function getProgressaPlus() {
                     fillColor: "#154898",
                   },
                   {
-                    text: "$34,517",
+                    text: "$38,055",
                     style: "textotablacolor",
                     fillColor: "#154898",
                     alignment: "center",
                   },
                   {
-                    text: "$36,101",
+                    text: "$39,081",
                     style: "textotablacolor",
                     fillColor: "#154898",
                     alignment: "center",
                   },
                   {
-                    text: "$47,049",
+                    text: "$51,872",
                     style: "textotablacolor",
                     fillColor: "#154898",
                     alignment: "center",
