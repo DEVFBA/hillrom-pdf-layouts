@@ -43,15 +43,15 @@ async function getConnex360(data, modality)
         layout.push({
             columns: [
                 {
-                    width: 130,
-                    text: "EENT",
+                    width: 250,
+                    text: "Connex 360 Vital Signs Monitor",
                     style: "header3",
                     alignment: "center",
                     headerSegment: "left",
                     headerHeight: 23
                 },
                 {
-                    width: 200,
+                    width: 170,
                     text: gruposUnicosOrdenados[g],
                     style: "headerRed",
                     alignment: "center",

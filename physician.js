@@ -652,8 +652,6 @@ async function createDocument(
         }
       }
 
-      console.log(discounts[i].Product_Category)
-
       if (discounts[i].Product_Category === "CSM") {
         index2.push("\n");
         const header = createRoundedHeader("CSM");
