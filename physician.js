@@ -44,6 +44,7 @@ var respiratory = require("./layoutsPhysician/Respiratory.js");
 var veterinary = require("./layoutsPhysician/Veterinary.js");
 var spot4400 = require("./layoutsPhysician/SPOT4400.js");
 var cardiologyWelchAllyn = require("./layoutsPhysician/CardiologyWelchAllyn.js");
+var connex360 = require("./layoutsPhysician/Connex360.js");
 
 async function createDocument(
   discounts,
@@ -651,6 +652,8 @@ async function createDocument(
         }
       }
 
+      console.log(discounts[i].Product_Category)
+
       if (discounts[i].Product_Category === "CSM") {
         index2.push("\n");
         const header = createRoundedHeader("CSM");
@@ -658,6 +661,36 @@ async function createDocument(
 
         const dataLayout = data.filter(
           (objeto) => objeto.Category === "Connex Spot Monitor"
+        );
+        const gruposUnicosOrdenados = [
+          ...new Set(dataLayout.map((item) => item.Group)),
+        ]
+          .filter(Boolean) // Eliminar valores nulos o undefined
+          .sort((a, b) => {
+            // Ordenar por el atributo Order_Group
+            const orderA =
+              dataLayout.find((item) => item.Group === a)?.Order_Group || 0;
+            const orderB =
+              dataLayout.find((item) => item.Group === b)?.Order_Group || 0;
+            return orderA - orderB;
+          });
+
+        for (var g = 0; g < gruposUnicosOrdenados.length; g++) {
+          index2.push({
+            toc: {
+              id: gruposUnicosOrdenados[g].replace(/\s/g, ""),
+            },
+          });
+        }
+      }
+
+      if (discounts[i].Product_Category === "Connex 360 Vital Signs Monitor") {
+        index2.push("\n");
+        const header = createRoundedHeader("Connex 360 Vital Signs Monitor");
+        index2.push(header);
+
+        const dataLayout = data.filter(
+          (objeto) => objeto.Category === "Connex 360 Vital Signs Monitor"
         );
         const gruposUnicosOrdenados = [
           ...new Set(dataLayout.map((item) => item.Group)),
@@ -1114,6 +1147,12 @@ async function createDocument(
         var connexSpotMonitorLayout =
           await connexSpotMonitor.getConnexSpotMonitor(data, pdfLanguage, modality);
         contenido.push(connexSpotMonitorLayout);
+      }
+
+      if (discounts[i].Product_Category === "Connex 360 Vital Signs Monitor") {
+        var connex360Layout =
+          await connex360.getConnex360(data, modality);
+        contenido.push(connex360Layout);
       }
 
       if (discounts[i].Product_Category === "CVSM") {
